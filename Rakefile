@@ -42,8 +42,7 @@ def download_file(library, remote_lib, file, sha256)
 
   Dir.chdir(Dir.mktmpdir) do
     File.binwrite(file, contents)
-    command = "tar xzf"
-    system "#{command} #{file}"
+    system "tar", "xzf", file, exception: true
     dest = File.expand_path("vendor", __dir__)
 
     FileUtils.cp(remote_lib, "#{dest}/#{library}")
